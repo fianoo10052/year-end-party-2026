@@ -8,7 +8,7 @@
   Gunakan anon/public key saja. Jangan pernah memasukkan service_role key.
 */
 window.EVENT_CONFIG = {
-  SUPABASE_URL: "PASTE_YOUR_SUPABASE_PROJECT_URL_HERE",
-  SUPABASE_ANON_KEY: "PASTE_YOUR_SUPABASE_ANON_KEY_HERE",
+  SUPABASE_URL: "https://fhkztbgxdtnsbrcngyyt.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_9l_kUzDLqZ51fGbyBvW7dg_v8kq9_bf",
   EVENT_CAPACITY: 24
 };
