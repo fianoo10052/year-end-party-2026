@@ -83,6 +83,37 @@
         <div class="guest-total"><strong id="guestCount">—</strong><span>/ 24<br>GUESTS</span></div>
       </div>
       <div class="guest-list" id="guestList"><p class="empty">Memuat daftar peserta…</p></div>
+      <div class="admin-panel" id="adminPanel">
+  <div class="admin-heading">
+    <span>ADMIN ACCESS</span>
+    <small>GUEST LIST MANAGEMENT</small>
+  </div>
+
+  <form id="adminLoginForm">
+    <label for="adminEmail">EMAIL ADMIN</label>
+    <input
+      id="adminEmail"
+      type="email"
+      placeholder="Masukkan email admin"
+      autocomplete="email"
+      required
+    >
+    <button type="submit" class="admin-button" id="adminLoginButton">
+      LOGIN ADMIN
+    </button>
+  </form>
+
+  <div class="admin-session" id="adminSession" hidden>
+    <span id="adminIdentity"></span>
+    <button type="button" class="admin-logout" id="adminLogoutButton">
+      LOGOUT
+    </button>
+  </div>
+
+  <p class="admin-status" id="adminStatus" role="status" aria-live="polite">
+    Login Admin.
+  </p>
+</div>
       <p class="guest-privacy">Daftar ini menampilkan nama peserta yang telah berhasil RSVP.</p>
     </section>
 
