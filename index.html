@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a08">
+  <meta name="description" content="Year End Party 2026 — 80 PROOF ULTRA BSD, 11–12 Desember 2026.">
+  <title>YEAR END PARTY 2026 — 80 PROOF ULTRA BSD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home">80<span>PROOF</span></a>
+    <a class="nav-cta" href="#rsvp">DAFTAR SEKARANG <b>↗</b></a>
+  </header>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-frame"></div>
+      <div class="hero-inner">
+        <p class="eyebrow"><i></i> PRIVATE YEAR-END GATHERING <i></i></p>
+        <p class="edition">THE 2026 EDITION</p>
+        <h1>YEAR END<br><em>PARTY</em></h1>
+        <p class="hero-location">80 PROOF ULTRA BSD</p>
+        <div class="ornament"><span></span> ✦ <span></span></div>
+        <p class="hero-date">11 <b>—</b> 12 DESEMBER 2026</p>
+        <p class="hero-day">FRIDAY NIGHT INTO SATURDAY</p>
+        <a class="gold-button" href="#rsvp">AMANKAN SLOT KAMU <b>↗</b></a>
+        <p class="limited">24 GUESTS ONLY · LIMITED CAPACITY</p>
+      </div>
+      <a class="scroll" href="#occasion">SCROLL TO DISCOVER <span>↓</span></a>
+    </section>
+
+    <section class="occasion section" id="occasion">
+      <p class="section-label">01 / THE OCCASION</p>
+      <div class="occasion-grid">
+        <h2>One year.<br><em>One last toast.</em></h2>
+        <div class="occasion-copy">
+          <p>Tutup tahun 2026 dengan satu malam penuh cerita, musik, dan kebersamaan.</p>
+          <p>Kumpul bersama, rayakan momen, dan sambut tahun yang baru dengan energi terbaik.</p>
+          <span>One night. One last celebration.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="details section">
+      <p class="section-label">02 / EVENT DETAILS</p>
+      <div class="details-grid">
+        <article><small>WHEN</small><h3>11—12</h3><p>DESEMBER 2026</p><span>Jumat – Sabtu</span></article>
+        <article><small>WHERE</small><h3>80 Proof</h3><p>ULTRA BSD</p><span>80 PROOF ULTRA BSD</span></article>
+        <article><small>CONTRIBUTION</small><h3>300K</h3><p>PER PERSON</p><span>Rp300.000 / orang</span></article>
+      </div>
+    </section>
+
+    <section class="registration" id="rsvp">
+      <div class="registration-inner">
+        <div class="registration-intro">
+          <p class="section-label">03 / RSVP & REGISTRATION</p>
+          <h2>Save your<br><em>spot.</em></h2>
+          <p>Masukkan nama lengkap untuk bergabung dalam guest list Year End Party 2026. Nama peserta akan terlihat oleh seluruh pengunjung website.</p>
+          <div class="capacity">
+            <div class="capacity-heading"><span>GUEST LIST</span><strong id="capacityText">Memuat…</strong></div>
+            <div class="capacity-track"><span id="capacityBar"></span></div>
+            <small id="capacityNote">Memeriksa ketersediaan slot.</small>
+          </div>
+        </div>
+        <form class="rsvp-form" id="rsvpForm">
+          <label for="fullName">NAMA LENGKAP <b>*</b></label>
+          <input id="fullName" name="fullName" type="text" maxlength="80" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+          <div class="fee"><span>KONTRIBUSI / ORANG</span><strong>Rp300.000</strong></div>
+          <button class="submit" id="submitButton" type="submit">DAFTAR SEKARANG <b>↗</b></button>
+          <p class="privacy">Dengan mendaftar, nama kamu akan ditampilkan pada guest list publik. Tidak ada nomor telepon atau data pribadi lain yang diminta.</p>
+          <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="guests section">
+      <div class="guest-heading">
+        <div><p class="section-label">04 / THE GUEST LIST</p><h2>Who's <em>coming.</em></h2></div>
+        <div class="guest-total"><strong id="guestCount">—</strong><span>/ 24<br>GUESTS</span></div>
+      </div>
+      <div class="guest-list" id="guestList"><p class="empty">Memuat daftar peserta…</p></div>
+      <p class="guest-privacy">Daftar ini menampilkan nama peserta yang telah berhasil RSVP.</p>
+    </section>
+
+    <section class="finale">
+      <p class="eyebrow"><i></i> ONE NIGHT. ONE LAST CELEBRATION. <i></i></p>
+      <h2>Make it<br><em>memorable.</em></h2>
+      <a class="gold-button" href="#rsvp">JOIN THE GUEST LIST <b>↗</b></a>
+    </section>
+  </main>
+  <footer><span>YEAR END PARTY · 2026</span><span>80 PROOF ULTRA BSD</span><span>11—12 DECEMBER</span></footer>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
