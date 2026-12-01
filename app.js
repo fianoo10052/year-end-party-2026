@@ -87,8 +87,8 @@
         "Akun ini bukan akun admin yang diizinkan.";
     } else {
       adminStatus.textContent =
-        "Login khusus pengelola acara.";
-    }
+        "";
+    
 
     loadGuests();
   }
