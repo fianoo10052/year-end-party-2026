@@ -70,28 +70,28 @@
     }[char]));
   }
 
-  function updateAdminUI() {
-    isAdmin =
-      !!currentUser &&
-      currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
+  
+function updateAdminUI() {
+  isAdmin =
+    !!currentUser &&
+    currentUser.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase();
 
-    adminLoginForm.hidden = isAdmin;
-    adminSession.hidden = !isAdmin;
+  adminLoginForm.hidden = isAdmin;
+  adminSession.hidden = !isAdmin;
 
-    if (isAdmin) {
-      adminIdentity.textContent = currentUser.email;
-      adminStatus.textContent =
-        "Login admin aktif. Kamu sekarang bisa menghapus peserta.";
-    } else if (currentUser) {
-      adminStatus.textContent =
-        "Akun ini bukan akun admin yang diizinkan.";
-    } else {
-      adminStatus.textContent =
-        "";
-    
-
-    loadGuests();
+  if (isAdmin) {
+    adminIdentity.textContent = currentUser.email;
+    adminStatus.textContent =
+      "Login admin aktif. Kamu sekarang bisa menghapus peserta.";
+  } else if (currentUser) {
+    adminStatus.textContent =
+      "Akun ini bukan akun admin yang diizinkan.";
+  } else {
+    adminStatus.textContent = "";
   }
+
+  loadGuests();
+}
 
   async function loadGuests() {
     if (!supabase) {
