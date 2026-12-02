@@ -209,3 +209,17 @@
     bottom: 14px;
   }
 }
+
+/* HERO DAY TEXT SIZE */
+.hero-day {
+  font-size: 12px;
+  letter-spacing: 0.24em;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .hero-day {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+  }
+}
