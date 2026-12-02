@@ -232,7 +232,7 @@
 }
 
 .seat-container {
-  max-width: 900px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
@@ -256,10 +256,12 @@
   margin-bottom: 35px;
 }
 
-.seat-image-wrapper {
-  padding: 10px;
-  border: 1px solid rgba(198, 164, 92, 0.5);
-  background: #111;
+.seat-image-wrapper img {
+  display: block;
+  width: 100%;
+  max-width: 620px;
+  height: auto;
+  margin: 0 auto;
 }
 
 .seat-image-wrapper img {
