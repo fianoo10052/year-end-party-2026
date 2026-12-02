@@ -10,6 +10,9 @@
   const capacityText = document.getElementById("capacityText");
   const capacityBar = document.getElementById("capacityBar");
   const capacityNote = document.getElementById("capacityNote");
+  const eventPass = document.getElementById("eventPass");
+  const passName = document.getElementById("passName");
+  const passNumber = document.getElementById("passNumber");
 
   const adminLoginForm = document.getElementById("adminLoginForm");
   const adminEmail = document.getElementById("adminEmail");
@@ -37,6 +40,48 @@
       cfg.SUPABASE_ANON_KEY
     );
   }
+
+  // COUNTDOWN: 11 Desember 2026 pukul 21.00 WIB (UTC+7)
+  function startCountdown() {
+    const target = new Date("2026-12-11T21:00:00+07:00").getTime();
+    const fields = {
+      days: document.getElementById("countDays"),
+      hours: document.getElementById("countHours"),
+      minutes: document.getElementById("countMinutes"),
+      seconds: document.getElementById("countSeconds")
+    };
+    const note = document.getElementById("countdownNote");
+    function tick() {
+      const remaining = target - Date.now();
+      if (remaining <= 0) {
+        Object.values(fields).forEach(field => { if (field) field.textContent = "00"; });
+        if (note) note.textContent = "THE CELEBRATION HAS BEGUN";
+        return;
+      }
+      const values = {
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor((remaining % 86400000) / 3600000),
+        minutes: Math.floor((remaining % 3600000) / 60000),
+        seconds: Math.floor((remaining % 60000) / 1000)
+      };
+      Object.entries(values).forEach(([key, value]) => {
+        if (fields[key]) fields[key].textContent = String(value).padStart(2, "0");
+      });
+      window.setTimeout(tick, 1000);
+    }
+    tick();
+  }
+
+  function showEventPass(guest) {
+    if (!guest || !guest.id || !guest.registration_no || !eventPass) return;
+    const number = String(guest.registration_no).padStart(3, "0");
+    passName.textContent = guest.display_name || "Guest";
+    passNumber.textContent = `#${number}/024`;
+    eventPass.hidden = false;
+    eventPass.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  startCountdown();
 
   function showMessage(text, type) {
     message.textContent = text;
@@ -106,8 +151,8 @@ function updateAdminUI() {
 
     const { data, error } = await supabase
       .from("public_guest_list")
-      .select("id, display_name, created_at")
-      .order("created_at", { ascending: true })
+      .select("id, display_name, registration_no, created_at")
+      .order("registration_no", { ascending: true })
       .limit(Number(cfg.EVENT_CAPACITY || 24));
 
     if (error) {
@@ -121,9 +166,9 @@ function updateAdminUI() {
     updateCapacity(people.length);
 
     guestList.innerHTML = people.length
-      ? people.map((person, index) => `
+      ? people.map(person => `
           <div class="guest-item">
-            <span>${String(index + 1).padStart(2, "0")}</span>
+            <span>${String(person.registration_no).padStart(3, "0")}</span>
             <strong>${escapeHtml(person.display_name)}</strong>
             ${
               isAdmin
@@ -242,6 +287,7 @@ function updateAdminUI() {
     }
 
     const name = document.getElementById("fullName").value.trim();
+    if (eventPass) eventPass.hidden = true;
 
     if (!name || name.length > 80) {
       showMessage("Masukkan nama lengkap (maksimal 80 karakter).", "error");
@@ -262,12 +308,19 @@ function updateAdminUI() {
 
       if (data && data.status === "full") {
         showMessage("Maaf, kuota 24 orang sudah terpenuhi.", "error");
-      } else {
+      } else if (data && data.status === "registered") {
         showMessage(
-          "RSVP berhasil! Nama kamu sudah masuk ke guest list.",
+          "RSVP berhasil! Digital Event Pass kamu sudah dibuat di bawah ini.",
           "success"
         );
+        showEventPass({
+          id: data.id,
+          registration_no: data.registration_no,
+          display_name: data.display_name || name
+        });
         form.reset();
+      } else {
+        throw new Error("Respons pendaftaran tidak dikenali. Silakan hubungi panitia.");
       }
     } catch (error) {
       console.error(error);

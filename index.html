@@ -26,7 +26,20 @@
         <p class="hero-location">80 PROOF ULTRA BSD</p>
         <div class="ornament"><span></span> ✦ <span></span></div>
         <p class="hero-date">11 DESEMBER 2026</p>
-        <p class="hero-day">FRIDAY NIGHT</p>
+        <p class="hero-day">FRIDAY NIGHT · 21.00 WIB</p>
+        <div class="countdown-wrap" aria-label="Countdown menuju acara">
+          <p class="countdown-label">THE NIGHT BEGINS IN</p>
+          <div class="countdown" id="eventCountdown">
+            <div><strong id="countDays">—</strong><span>DAYS</span></div>
+            <i>:</i>
+            <div><strong id="countHours">—</strong><span>HOURS</span></div>
+            <i>:</i>
+            <div><strong id="countMinutes">—</strong><span>MINUTES</span></div>
+            <i>:</i>
+            <div><strong id="countSeconds">—</strong><span>SECONDS</span></div>
+          </div>
+          <p class="countdown-note" id="countdownNote">11 DECEMBER 2026 · 21.00 WIB</p>
+        </div>
         <a class="gold-button" href="#rsvp">AMANIN SLOT KAMOE <b>↗</b></a>
         <p class="limited">24 GUESTS ONLY · LIMITED CAPACITY</p>
       </div>
@@ -55,6 +68,27 @@
       </div>
     </section>
 
+    <section class="location-section section" id="location">
+      <p class="section-label">03 / THE LOCATION</p>
+      <div class="location-grid">
+        <div class="location-copy">
+          <h2>Meet us<br><em>there.</em></h2>
+          <p>Our year-end celebration takes place at <strong>80 PROOF ULTRA BSD</strong>.</p>
+          <p class="location-meta">11 DECEMBER 2026 · FROM 21.00 WIB</p>
+          <a class="gold-button" href="https://www.google.com/maps/dir/?api=1&destination=80%20PROOF%20ULTRA%20BSD" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <b>↗</b></a>
+        </div>
+        <div class="map-frame">
+          <iframe
+            title="Peta lokasi 80 PROOF ULTRA BSD"
+            src="https://www.google.com/maps?q=80%20PROOF%20ULTRA%20BSD&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </div>
+    </section>
+
     <section class="registration" id="rsvp">
       <div class="registration-inner">
         <div class="registration-intro">
@@ -74,6 +108,21 @@
           <button class="submit" id="submitButton" type="submit">DAFTAR YUKK <b>↗</b></button>
           <p class="privacy">Dengan mendaftar, nama kamu akan ditampilkan pada guest list publik. Tidak ada nomor telepon atau data pribadi lain yang diminta.</p>
           <div id="formMessage" class="message" role="status" aria-live="polite"></div>
+          <section class="event-pass" id="eventPass" hidden aria-live="polite">
+            <div class="pass-topline"><span>80 PROOF <i>✦</i> YEAR END PARTY</span><span>DIGITAL GUEST CARD</span></div>
+            <p class="pass-kicker">YOU'RE ON THE LIST</p>
+            <h3 id="passName">Guest Name</h3>
+            <p class="pass-number" id="passNumber">#001/024</p>
+            <div class="pass-divider"></div>
+            <div class="pass-details">
+              <div><small>DATE</small><strong>FRIDAY, 11 DECEMBER 2026</strong></div>
+              <div><small>TIME</small><strong>21.00 WIB</strong></div>
+              <div class="pass-venue"><small>VENUE</small><strong>80 PROOF ULTRA BSD</strong></div>
+              <div><small>ACCESS</small><strong>ONE GUEST · RSVP CONFIRMED</strong></div>
+            </div>
+            <div class="pass-bottomline"><span>BLACK & GOLD EDITION</span><span>2026</span></div>
+            <p class="pass-footnote">Simpan kartu digital ini dan tunjukkan kepada panitia saat kedatangan.</p>
+          </section>
         </form>
       </div>
     </section>
