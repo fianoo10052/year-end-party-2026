@@ -571,3 +571,88 @@
   .hero { min-height: 930px !important; }
   .hero-inner { padding-left: 14px !important; padding-right: 14px !important; }
 }
+
+
+/* FUTURISTIC TYPOGRAPHY — inspired by the 80 PROOF reference */
+:root {
+  --bg: #080a0d;
+  --panel: #10151b;
+  --gold: #c7a66b;
+  --gold-light: #ead8b3;
+  --muted: #a3a8ad;
+  --line: rgba(199,166,107,.24);
+  --white: #f4f5f6;
+}
+body {
+  font-family: "Sora", sans-serif;
+  letter-spacing: .015em;
+}
+h1, h2, h3,
+.hero-date,
+.occasion-copy span,
+.details-grid h3,
+.registration-intro h2 {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 500;
+  letter-spacing: -.035em;
+}
+.hero h1 {
+  font-size: clamp(58px, 9.2vw, 124px);
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.hero h1 em,
+h2 em {
+  font-style: normal;
+  color: #f0f1f2;
+  font-weight: 400;
+}
+.topbar .brand,
+.desktop-nav a,
+.mobile-nav a,
+.section-label,
+.eyebrow,
+.edition,
+.hero-location,
+.hero-day,
+.countdown-label,
+.countdown span,
+.gold-button,
+.limited,
+.scroll,
+.details-grid small,
+.details-grid p,
+.registration label,
+.guest-heading,
+.admin-heading {
+  font-family: "Orbitron", sans-serif;
+  letter-spacing: .09em;
+}
+.hero-date {
+  font-size: clamp(19px, 3vw, 29px);
+  letter-spacing: .04em;
+}
+.countdown strong {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 500;
+}
+.gold-button {
+  border-radius: 2px;
+  background: rgba(199,166,107,.94);
+  color: #0b0d10;
+  border-color: #d8bd8d;
+}
+.gold-button:hover {
+  background: #ead8b3;
+  color: #080a0d;
+}
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: clamp(43px, 12vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+  .hero-date { font-size: clamp(17px, 5vw, 24px); }
+}
