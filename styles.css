@@ -810,3 +810,12 @@ h2 em {
     transform: translateY(-100px) !important;
   }
 }
+
+
+/* MOBILE ONLY: fine-tune the hero intro labels slightly higher */
+@media (max-width: 760px) {
+  .hero .eyebrow,
+  .hero .edition {
+    transform: translateY(-110px) !important;
+  }
+}
