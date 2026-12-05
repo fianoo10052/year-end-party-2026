@@ -672,3 +672,9 @@ h2 em {
     background-position: 72% center;
   }
 }
+
+
+/* Simplify hero countdown: remove the repeated event date/time line */
+.hero .countdown-note {
+  display: none !important;
+}
