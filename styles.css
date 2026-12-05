@@ -736,3 +736,14 @@ h2 em {
     max-width: 100%;
   }
 }
+
+
+/* MOBILE: make “Make it memorable” substantially more compact */
+@media (max-width: 760px) {
+  .occasion h2 {
+    font-size: clamp(25px, 6.4vw, 32px) !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.055em !important;
+    max-width: 100%;
+  }
+}
