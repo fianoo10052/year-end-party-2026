@@ -13,14 +13,28 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#home">80<span>PROOF</span></a>
-    <a class="nav-cta" href="#rsvp">DAFTAR KUY <b>↗</b></a>
+    <a class="brand" href="#home" aria-label="80 Proof Ultra BSD">80<span>PROOF</span></a>
+    <nav class="desktop-nav" aria-label="Navigasi utama">
+      <a href="#home">HOME</a>
+      <a href="#occasion">THE EVENT</a>
+      <a href="#location">LOCATION</a>
+      <a href="#rsvp" class="nav-cta">RSVP NOW <b>↗</b></a>
+    </nav>
+    <button class="menu-toggle" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="mobileNav">
+      <span></span><span></span>
+    </button>
+    <nav class="mobile-nav" id="mobileNav" aria-label="Navigasi mobile" hidden>
+      <a href="#home">HOME</a>
+      <a href="#occasion">THE EVENT</a>
+      <a href="#location">LOCATION</a>
+      <a href="#rsvp">RSVP NOW ↗</a>
+    </nav>
   </header>
   <main>
     <section class="hero" id="home">
       <div class="hero-frame"></div>
       <div class="hero-inner">
-        <p class="eyebrow"><i></i> MIX YEAR END GATHERING  <i></i></p>
+        <p class="eyebrow"><i></i> AN EXCLUSIVE NIGHT <i></i></p>
         <p class="edition">THE 2026 EDITION</p>
         <h1>YEAR END<br><em>PARTY</em></h1>
         <p class="hero-location">80 PROOF ULTRA BSD</p>
@@ -40,7 +54,7 @@
           </div>
           <p class="countdown-note" id="countdownNote">18 DECEMBER 2026 · 21.00 WIB</p>
         </div>
-        <a class="gold-button" href="#rsvp">AMANIN SLOT KAMOE <b>↗</b></a>
+        <a class="gold-button" href="#rsvp">RSVP NOW <b>↗</b></a>
         <p class="limited">24 GUESTS ONLY · LIMITED CAPACITY</p>
       </div>
       <a class="scroll" href="#occasion">SCROLL TO DISCOVER <span>↓</span></a>
@@ -78,33 +92,21 @@
           <a class="gold-button" href="https://www.google.com/maps/dir/?api=1&destination=80%20PROOF%20ULTRA%20BSD" target="_blank" rel="noopener noreferrer">GET DIRECTIONS <b>↗</b></a>
         </div>
         <div class="map-frame">
-          <iframe
-            title="Peta lokasi 80 PROOF ULTRA BSD"
-            src="https://www.google.com/maps?q=80%20PROOF%20ULTRA%20BSD&output=embed"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allowfullscreen
-          ></iframe>
+          <iframe title="Peta lokasi 80 PROOF ULTRA BSD" src="https://www.google.com/maps?q=80%20PROOF%20ULTRA%20BSD&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
       </div>
     </section>
 
-<!-- SEAT INFORMATION -->
-<section class="seat-section" id="seat">
-  <div class="seat-container">
-    <p class="seat-label">YEAR END PARTY 2026</p>
-    <h2>SEAT INFORMATION</h2>
-    <p class="seat-description">
-    </p>
-
-    <div class="seat-image-wrapper">
-      <img
-        src="./WhatsApp%20Image%202026-12-02%20at%2010.19.52%20PM.jpeg"
-        alt="Year End Party 2026 Seat Information"
-      >
-    </div>
-  </div>
-</section>
+    <section class="seat-section" id="seat">
+      <div class="seat-container">
+        <p class="seat-label">YEAR END PARTY 2026</p>
+        <h2>SEAT INFORMATION</h2>
+        <p class="seat-description"></p>
+        <div class="seat-image-wrapper">
+          <img src="./WhatsApp%20Image%202026-12-02%20at%2010.19.52%20PM.jpeg" alt="Year End Party 2026 Seat Information">
+        </div>
+      </div>
+    </section>
 
     <section class="registration" id="rsvp">
       <div class="registration-inner">
@@ -151,36 +153,18 @@
       </div>
       <div class="guest-list" id="guestList"><p class="empty">Memuat daftar peserta…</p></div>
       <div class="admin-panel" id="adminPanel">
-  <div class="admin-heading">
-    <span>ADMIN ACCESS</span>
-    <small>GUEST LIST MANAGEMENT</small>
-  </div>
-
-  <form id="adminLoginForm">
-    <label for="adminEmail">EMAIL ADMIN</label>
-    <input
-      id="adminEmail"
-      type="email"
-      placeholder="Masukkan email admin"
-      autocomplete="email"
-      required
-    >
-    <button type="submit" class="admin-button" id="adminLoginButton">
-      LOGIN ADMIN
-    </button>
-  </form>
-
-  <div class="admin-session" id="adminSession" hidden>
-    <span id="adminIdentity"></span>
-    <button type="button" class="admin-logout" id="adminLogoutButton">
-      LOGOUT
-    </button>
-  </div>
-
-  <p class="admin-status" id="adminStatus" role="status" aria-live="polite">
-    Login Admin.
-  </p>
-</div>
+        <div class="admin-heading"><span>ADMIN ACCESS</span><small>GUEST LIST MANAGEMENT</small></div>
+        <form id="adminLoginForm">
+          <label for="adminEmail">EMAIL ADMIN</label>
+          <input id="adminEmail" type="email" placeholder="Masukkan email admin" autocomplete="email" required>
+          <button type="submit" class="admin-button" id="adminLoginButton">LOGIN ADMIN</button>
+        </form>
+        <div class="admin-session" id="adminSession" hidden>
+          <span id="adminIdentity"></span>
+          <button type="button" class="admin-logout" id="adminLogoutButton">LOGOUT</button>
+        </div>
+        <p class="admin-status" id="adminStatus" role="status" aria-live="polite">Login Admin.</p>
+      </div>
       <p class="guest-privacy">Daftar ini menampilkan nama peserta yang telah berhasil RSVP.</p>
     </section>
 
@@ -195,21 +179,30 @@
   <script src="config.js"></script>
   <script src="app.js"></script>
   <audio id="bg-music" loop preload="auto">
-  <source src="./MMG%20%28My%20Mine%20Gueh%29%20-%20Naykilla%20%28Prod.%20Jemsii%29%20Lyrics%20Video%20Edit.mp3" type="audio/mpeg">
-</audio>
+    <source src="./MMG%20%28My%20Mine%20Gueh%29%20-%20Naykilla%20%28Prod.%20Jemsii%29%20Lyrics%20Video%20Edit.mp3" type="audio/mpeg">
+  </audio>
+  <script>
+    const music = document.getElementById("bg-music");
+    function startMusic() { music.play().catch(() => {}); }
+    music.play().catch(() => {
+      document.addEventListener("click", startMusic, { once: true });
+      document.addEventListener("touchstart", startMusic, { once: true });
+      document.addEventListener("keydown", startMusic, { once: true });
+    });
 
-<script>
-  const music = document.getElementById("bg-music");
-
-  function startMusic() {
-    music.play().catch(() => {});
-  }
-
-  music.play().catch(() => {
-    document.addEventListener("click", startMusic, { once: true });
-    document.addEventListener("touchstart", startMusic, { once: true });
-    document.addEventListener("keydown", startMusic, { once: true });
-  });
-</script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const mobileNav = document.getElementById("mobileNav");
+    menuButton.addEventListener("click", () => {
+      const expanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!expanded));
+      menuButton.setAttribute("aria-label", expanded ? "Buka navigasi" : "Tutup navigasi");
+      mobileNav.hidden = expanded;
+    });
+    mobileNav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      mobileNav.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.setAttribute("aria-label", "Buka navigasi");
+    }));
+  </script>
 </body>
 </html>
