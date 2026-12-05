@@ -715,3 +715,13 @@ h2 em {
     transform: translateY(-45px);
   }
 }
+
+
+/* MOBILE ONLY: move hero intro labels higher and neutralize older offsets */
+@media (max-width: 760px) {
+  .hero .eyebrow,
+  .hero .edition {
+    top: auto;
+    transform: translateY(-75px);
+  }
+}
