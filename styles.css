@@ -498,3 +498,76 @@
   .countdown div { min-width: 37px; }
   .countdown strong { font-size: 27px; }
 }
+
+
+/* FIX: keep the full hero content (including live countdown) inside the viewport */
+.hero {
+  height: auto !important;
+  min-height: 980px !important;
+  max-height: none !important;
+  overflow: hidden;
+  padding-top: 100px;
+  padding-bottom: 82px;
+}
+
+.hero-inner {
+  width: min(100%, 920px);
+  padding: 46px 24px 42px !important;
+  margin: 0 auto;
+}
+
+.hero .countdown-wrap {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: relative;
+  z-index: 2;
+  min-height: 112px;
+}
+
+.hero .countdown,
+.hero .countdown-label,
+.hero .countdown-note {
+  display: flex;
+  visibility: visible;
+  opacity: 1;
+}
+
+.hero .countdown-label,
+.hero .countdown-note {
+  display: block;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    height: auto !important;
+    min-height: 960px !important;
+    max-height: none !important;
+    padding-top: 82px;
+    padding-bottom: 76px;
+    overflow: hidden;
+  }
+
+  .hero-inner {
+    padding: 48px 18px 48px !important;
+  }
+
+  .hero .countdown-wrap {
+    width: min(100%, 390px);
+    min-height: 112px;
+    margin-top: 24px;
+    padding: 15px 9px;
+  }
+
+  .hero .countdown {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  .hero { min-height: 930px !important; }
+  .hero-inner { padding-left: 14px !important; padding-right: 14px !important; }
+}
