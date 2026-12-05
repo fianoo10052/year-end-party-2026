@@ -706,3 +706,12 @@ h2 em {
     margin-bottom: 15px;
   }
 }
+
+
+/* MOBILE ONLY: raise hero intro labels to the requested 45px */
+@media (max-width: 760px) {
+  .hero .eyebrow,
+  .hero .edition {
+    transform: translateY(-45px);
+  }
+}
