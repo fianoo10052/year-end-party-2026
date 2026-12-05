@@ -42,7 +42,8 @@
   }
 
   // COUNTDOWN: 18 Desember 2026 pukul 21.00 WIB (UTC+7)
-const target = new Date("2026-12-18T21:00:00+07:00").getTime();
+  function startCountdown() {
+    const target = new Date("2026-12-18T21:00:00+07:00").getTime();
     const fields = {
       days: document.getElementById("countDays"),
       hours: document.getElementById("countHours"),
@@ -50,24 +51,34 @@ const target = new Date("2026-12-18T21:00:00+07:00").getTime();
       seconds: document.getElementById("countSeconds")
     };
     const note = document.getElementById("countdownNote");
+
     function tick() {
       const remaining = target - Date.now();
+
       if (remaining <= 0) {
-        Object.values(fields).forEach(field => { if (field) field.textContent = "00"; });
+        Object.values(fields).forEach(field => {
+          if (field) field.textContent = "00";
+        });
         if (note) note.textContent = "THE CELEBRATION HAS BEGUN";
         return;
       }
+
       const values = {
         days: Math.floor(remaining / 86400000),
         hours: Math.floor((remaining % 86400000) / 3600000),
         minutes: Math.floor((remaining % 3600000) / 60000),
         seconds: Math.floor((remaining % 60000) / 1000)
       };
+
       Object.entries(values).forEach(([key, value]) => {
-        if (fields[key]) fields[key].textContent = String(value).padStart(2, "0");
+        if (fields[key]) {
+          fields[key].textContent = String(value).padStart(2, "0");
+        }
       });
+
       window.setTimeout(tick, 1000);
     }
+
     tick();
   }
 
