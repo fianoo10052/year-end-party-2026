@@ -322,3 +322,179 @@
       url("https://www.nowjakarta.co.id/wp-content/uploads/2023/05/DSC02549-1024x683.jpg");
   }
 }
+
+
+/* 2026 HERO REDESIGN — DESKTOP + MOBILE */
+.topbar {
+  position: absolute;
+  height: 82px;
+  padding: 0 clamp(22px, 7vw, 104px);
+  background: linear-gradient(180deg, rgba(5,5,5,.58), transparent);
+  border-bottom: 1px solid rgba(234,214,173,.18);
+}
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 3.2vw, 48px);
+}
+.desktop-nav > a {
+  color: rgba(245,239,226,.82);
+  font-size: 9px;
+  letter-spacing: .18em;
+  transition: color .2s ease;
+}
+.desktop-nav > a:hover { color: var(--gold-light); }
+.desktop-nav .nav-cta {
+  padding: 12px 17px;
+  border: 1px solid rgba(234,214,173,.65);
+  color: var(--gold-light);
+}
+.menu-toggle, .mobile-nav { display: none; }
+
+.hero {
+  min-height: min(900px, 100svh);
+  height: 100svh;
+  max-height: none;
+  padding: 90px 0 72px;
+  background-position: center 46%;
+}
+.hero-inner {
+  width: min(100%, 920px);
+  padding: 60px 24px 40px;
+}
+.hero h1 {
+  font-size: clamp(76px, 12vw, 154px);
+  line-height: .76;
+  letter-spacing: -.045em;
+  text-shadow: 0 4px 32px rgba(0,0,0,.58);
+}
+.hero h1 em { color: #e7c98e; }
+.hero .edition { margin-top: 25px; }
+.hero .hero-location { letter-spacing: .34em; }
+.hero .countdown-wrap {
+  width: min(100%, 520px);
+  margin-top: 25px;
+  background: rgba(4,4,4,.43);
+  border-color: rgba(220,177,104,.42);
+  backdrop-filter: blur(5px);
+}
+.hero .gold-button {
+  min-width: 190px;
+  margin-top: 25px;
+  background: rgba(197,163,106,.95);
+  color: #100e0b;
+  font-weight: 700;
+}
+.hero .gold-button:hover { background: #ead6ad; }
+.hero .limited { margin-top: 15px; }
+.hero-frame { inset: 11% 8%; border-color: rgba(234,214,173,.28); }
+.hero-frame:after { border-color: rgba(234,214,173,.15); }
+.scroll { z-index: 2; }
+
+/* Keep the photo cinematic while preserving the original venue image. */
+.hero {
+  background-image:
+    linear-gradient(180deg, rgba(5,5,5,.58) 0%, rgba(5,5,5,.28) 34%, rgba(5,5,5,.52) 70%, rgba(5,5,5,.88) 100%),
+    linear-gradient(90deg, rgba(5,5,5,.25), rgba(5,5,5,.02) 50%, rgba(5,5,5,.25)),
+    url("https://www.nowjakarta.co.id/wp-content/uploads/2023/05/DSC02549-1024x683.jpg");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    height: 68px;
+    padding: 0 21px;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(4,4,4,.82), rgba(4,4,4,.12));
+  }
+  .brand { font-size: 13px; }
+  .desktop-nav { display: none; }
+  .menu-toggle {
+    display: flex;
+    width: 43px;
+    height: 43px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid rgba(234,214,173,.52);
+    background: rgba(8,7,5,.55);
+    cursor: pointer;
+  }
+  .menu-toggle span {
+    display: block;
+    width: 17px;
+    height: 1px;
+    background: var(--gold-light);
+  }
+  .mobile-nav:not([hidden]) {
+    display: flex;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 9px 22px 17px;
+    background: rgba(8,7,5,.97);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 16px 28px rgba(0,0,0,.32);
+  }
+  .mobile-nav a {
+    padding: 15px 3px;
+    color: var(--gold-light);
+    font-size: 10px;
+    letter-spacing: .2em;
+    border-bottom: 1px solid rgba(197,163,106,.13);
+  }
+  .mobile-nav a:last-child { border-bottom: 0; }
+  .hero {
+    height: auto;
+    min-height: 790px;
+    padding: 105px 0 78px;
+    background-position: 52% center;
+    background-image:
+      linear-gradient(180deg, rgba(5,5,5,.68) 0%, rgba(5,5,5,.40) 30%, rgba(5,5,5,.58) 66%, rgba(5,5,5,.94) 100%),
+      linear-gradient(90deg, rgba(5,5,5,.32), rgba(5,5,5,.08) 50%, rgba(5,5,5,.32)),
+      url("https://www.nowjakarta.co.id/wp-content/uploads/2023/05/DSC02549-1024x683.jpg");
+  }
+  .hero-frame { inset: 86px 13px 35px; }
+  .hero-frame:after { inset: 9px; }
+  .hero-inner { padding: 52px 18px 36px; }
+  .hero .eyebrow { font-size: 7px; letter-spacing: .2em; gap: 8px; }
+  .hero .eyebrow i { width: 18px; }
+  .hero .edition { margin: 27px 0 19px; font-size: 8px; }
+  .hero h1 {
+    font-size: clamp(58px, 16vw, 94px);
+    line-height: .79;
+    letter-spacing: -.045em;
+  }
+  .hero-location { margin-top: 24px; font-size: 9px; letter-spacing: .22em; }
+  .hero .ornament { margin: 19px auto; }
+  .hero-date { font-size: clamp(22px, 6.2vw, 31px); letter-spacing: .08em; }
+  .hero-day { font-size: 9px; letter-spacing: .16em; }
+  .hero .countdown-wrap {
+    width: min(100%, 390px);
+    margin-top: 25px;
+    padding: 15px 9px;
+  }
+  .countdown { gap: clamp(5px, 2.4vw, 13px); }
+  .countdown div { min-width: clamp(39px, 10vw, 53px); }
+  .countdown strong { font-size: clamp(29px, 8vw, 39px); }
+  .countdown span { font-size: 6px; letter-spacing: .12em; }
+  .countdown > i { font-size: 20px; }
+  .countdown-label { font-size: 7px; }
+  .hero .gold-button { margin-top: 22px; padding: 15px 23px; }
+  .hero .limited { font-size: 7px; letter-spacing: .16em; }
+  .scroll { bottom: 16px; font-size: 7px; }
+}
+@media (max-width: 380px) {
+  .hero { min-height: 760px; }
+  .hero-inner { padding-left: 14px; padding-right: 14px; }
+  .hero h1 { font-size: 56px; }
+  .hero .countdown-wrap { padding-left: 5px; padding-right: 5px; }
+  .countdown { gap: 4px; }
+  .countdown div { min-width: 37px; }
+  .countdown strong { font-size: 27px; }
+}
