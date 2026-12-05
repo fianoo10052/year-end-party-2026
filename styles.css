@@ -664,3 +664,11 @@ h2 em {
     background-position: 64% center;
   }
 }
+
+
+/* MOBILE HERO FRAMING — reveal the 80 PROOF ULTRA building sign */
+@media (max-width: 760px) {
+  .hero {
+    background-position: 72% center;
+  }
+}
