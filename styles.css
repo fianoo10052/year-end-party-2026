@@ -692,3 +692,17 @@ h2 em {
     margin-top: 17px;
   }
 }
+
+
+/* MOBILE ONLY: move the two introductory hero lines noticeably higher */
+@media (max-width: 760px) {
+  .hero .eyebrow {
+    transform: translateY(-38px);
+  }
+
+  .hero .edition {
+    transform: translateY(-38px);
+    margin-top: 12px;
+    margin-bottom: 15px;
+  }
+}
