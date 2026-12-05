@@ -41,9 +41,8 @@
     );
   }
 
-  // COUNTDOWN: 11 Desember 2026 pukul 21.00 WIB (UTC+7)
-  function startCountdown() {
-    const target = new Date("2026-12-11T21:00:00+07:00").getTime();
+  // COUNTDOWN: 18 Desember 2026 pukul 21.00 WIB (UTC+7)
+const target = new Date("2026-12-18T21:00:00+07:00").getTime();
     const fields = {
       days: document.getElementById("countDays"),
       hours: document.getElementById("countHours"),
