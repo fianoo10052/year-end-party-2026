@@ -269,3 +269,56 @@
     padding: 70px 16px;
   }
 }
+
+
+/* HERO PHOTO BACKGROUND — 80 PROOF ULTRA */
+.hero {
+  background-image:
+    linear-gradient(180deg, rgba(7, 7, 7, .62) 0%, rgba(7, 7, 7, .48) 42%, rgba(7, 7, 7, .88) 100%),
+    linear-gradient(90deg, rgba(7, 7, 7, .24), rgba(7, 7, 7, .08) 50%, rgba(7, 7, 7, .24)),
+    url("https://www.nowjakarta.co.id/wp-content/uploads/2023/05/DSC02549-1024x683.jpg");
+  background-size: cover;
+  background-position: center 43%;
+  background-repeat: no-repeat;
+  isolation: isolate;
+}
+
+.hero:before {
+  z-index: -1;
+  opacity: .45;
+}
+
+.hero-frame {
+  border-color: rgba(234, 214, 173, .24);
+}
+
+.hero-frame:after {
+  border-color: rgba(234, 214, 173, .12);
+}
+
+.hero-inner {
+  z-index: 1;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .55);
+}
+
+.hero .eyebrow,
+.hero .edition,
+.hero .hero-location,
+.hero .hero-date,
+.hero .hero-day,
+.hero .countdown-wrap,
+.hero .gold-button,
+.hero .limited {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 760px) {
+  .hero {
+    background-position: center center;
+    background-image:
+      linear-gradient(180deg, rgba(7, 7, 7, .66) 0%, rgba(7, 7, 7, .50) 42%, rgba(7, 7, 7, .91) 100%),
+      linear-gradient(90deg, rgba(7, 7, 7, .20), rgba(7, 7, 7, .08), rgba(7, 7, 7, .20)),
+      url("https://www.nowjakarta.co.id/wp-content/uploads/2023/05/DSC02549-1024x683.jpg");
+  }
+}
