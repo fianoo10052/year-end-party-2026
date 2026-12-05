@@ -801,3 +801,12 @@ h2 em {
 .scroll {
   z-index: 3;
 }
+
+
+/* MOBILE ONLY: lift the hero eyebrow and edition labels further */
+@media (max-width: 760px) {
+  .hero .eyebrow,
+  .hero .edition {
+    transform: translateY(-100px) !important;
+  }
+}
