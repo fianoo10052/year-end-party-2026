@@ -678,3 +678,17 @@ h2 em {
 .hero .countdown-note {
   display: none !important;
 }
+
+
+/* MOBILE ONLY: lift the hero eyebrow and edition label */
+@media (max-width: 760px) {
+  .hero .eyebrow,
+  .hero .edition {
+    position: relative;
+    top: -18px;
+  }
+
+  .hero .edition {
+    margin-top: 17px;
+  }
+}
