@@ -725,3 +725,14 @@ h2 em {
     transform: translateY(-75px);
   }
 }
+
+
+/* MOBILE: scale down the “Make it memorable” heading to fit phone screens */
+@media (max-width: 760px) {
+  .occasion h2 {
+    font-size: clamp(30px, 8.2vw, 42px);
+    line-height: 1.08;
+    letter-spacing: -0.06em;
+    max-width: 100%;
+  }
+}
