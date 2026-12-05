@@ -656,3 +656,11 @@ h2 em {
   }
   .hero-date { font-size: clamp(16px, 4.8vw, 22px); }
 }
+
+
+/* MOBILE HERO PHOTO FRAMING — show more of the venue signage */
+@media (max-width: 760px) {
+  .hero {
+    background-position: 64% center;
+  }
+}
