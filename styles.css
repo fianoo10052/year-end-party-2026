@@ -747,3 +747,16 @@ h2 em {
     max-width: 100%;
   }
 }
+
+
+/* MOBILE FIX: target the actual finale heading “Make it memorable” */
+@media (max-width: 760px) {
+  .finale h2 {
+    font-size: clamp(22px, 6vw, 28px) !important;
+    line-height: 1.18 !important;
+    letter-spacing: -0.04em !important;
+    width: 100%;
+    max-width: 100%;
+    margin: 20px auto 0 !important;
+  }
+}
