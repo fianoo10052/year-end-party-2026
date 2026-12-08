@@ -819,3 +819,17 @@ h2 em {
     transform: translateY(-110px) !important;
   }
 }
+
+
+/* SEAT INFORMATION — balanced image size on desktop and mobile */
+.seat-image-wrapper img {
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  margin: 0 auto;
+}
+@media (max-width: 760px) {
+  .seat-image-wrapper img {
+    max-width: 280px;
+  }
+}
