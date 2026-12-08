@@ -78,7 +78,7 @@
     let frame = 0;
     let lastTime = 0;
     const particles = [];
-    const particleCount = isMobile.matches ? 26 : 54;
+    const particleCount = isMobile.matches ? 34 : 68;
 
     function resize() {
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -95,9 +95,9 @@
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          radius: 0.65 + Math.random() * 1.25,
-          alpha: 0.20 + Math.random() * 0.36,
-          drift: 0.08 + Math.random() * 0.22,
+          radius: 0.7 + Math.random() * 1.3,
+          alpha: 0.24 + Math.random() * 0.38,
+          drift: 0.12 + Math.random() * 0.26,
           phase: Math.random() * Math.PI * 2
         });
       }
@@ -113,8 +113,8 @@
       context.clearRect(0, 0, width, height);
 
       particles.forEach(particle => {
-        particle.y -= particle.drift * elapsed * 10;
-        particle.x += Math.sin(time * 0.00018 + particle.phase) * elapsed * 2.2;
+        particle.y -= particle.drift * elapsed * 15;
+        particle.x += Math.sin(time * 0.00018 + particle.phase) * elapsed * 3.0;
         if (particle.y < -4) {
           particle.y = height + 4;
           particle.x = Math.random() * width;
@@ -122,7 +122,7 @@
         context.beginPath();
         context.fillStyle = `rgba(246, 215, 157, ${particle.alpha})`;
         context.shadowColor = "rgba(238, 194, 112, 0.38)";
-        context.shadowBlur = 5;
+        context.shadowBlur = 6;
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
       });
