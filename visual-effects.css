@@ -118,3 +118,114 @@ html.fx-motion-ready .fx-reveal.fx-visible {
   .event-pass.fx-pass-enter { animation: none !important; }
   .gold-button, .submit, .admin-button { transition: none !important; }
 }
+
+
+/* ETERNITY MODE — opt-in visual transition, activated only while site audio plays. */
+html.eternity-mode {
+  --bg: #070b12;
+  --panel: #0c1620;
+  --gold: #70d9ef;
+  --gold-light: #d7f7ff;
+  --muted: #91a8b7;
+  --line: rgba(91, 207, 235, .28);
+  --white: #eefaff;
+}
+html.eternity-mode body {
+  background: #070b12;
+  transition: background-color 1.8s ease, color 1.8s ease;
+}
+html.eternity-mode .hero::after {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(30, 159, 204, .22), transparent 58%),
+    linear-gradient(135deg, rgba(8, 28, 48, .18), rgba(31, 20, 66, .22)),
+    rgba(5, 13, 23, .26);
+  -webkit-backdrop-filter: saturate(1.12) contrast(.98) brightness(.82) hue-rotate(13deg);
+  backdrop-filter: saturate(1.12) contrast(.98) brightness(.82) hue-rotate(13deg);
+  transition: background 2.4s ease, backdrop-filter 2.4s ease;
+}
+html.eternity-mode .hero:before {
+  background: rgba(37, 173, 220, .2);
+  opacity: .9;
+  filter: blur(112px);
+}
+html.eternity-mode .hero-frame,
+html.eternity-mode .hero-frame:after {
+  border-color: rgba(119, 225, 247, .32);
+  transition: border-color 1.8s ease;
+}
+html.eternity-mode .hero h1 em,
+html.eternity-mode h1 em,
+html.eternity-mode h2 em,
+html.eternity-mode .hero-date,
+html.eternity-mode .hero-location,
+html.eternity-mode .section-label,
+html.eternity-mode .eyebrow,
+html.eternity-mode .ornament,
+html.eternity-mode .countdown-label,
+html.eternity-mode .countdown strong,
+html.eternity-mode .details-grid h3,
+html.eternity-mode .pass-number,
+html.eternity-mode .pass-kicker,
+html.eternity-mode .capacity-heading,
+html.eternity-mode .guest-total strong {
+  color: #bcefff;
+  text-shadow: 0 0 18px rgba(55, 196, 235, .2);
+  transition: color 1.8s ease, text-shadow 1.8s ease;
+}
+html.eternity-mode .gold-button,
+html.eternity-mode .submit,
+html.eternity-mode .admin-button {
+  background: rgba(28, 111, 143, .88);
+  border-color: #78e2f5;
+  color: #e7fbff;
+  box-shadow: 0 0 22px rgba(50, 190, 225, .16);
+  transition: background 1.8s ease, color 1.8s ease, border-color 1.8s ease, box-shadow 1.8s ease;
+}
+html.eternity-mode .gold-button:hover,
+html.eternity-mode .submit:hover:not(:disabled),
+html.eternity-mode .admin-button:hover:not(:disabled) {
+  background: #8beaff;
+  color: #06121c;
+}
+html.eternity-mode .occasion,
+html.eternity-mode .location-section,
+html.eternity-mode .finale,
+html.eternity-mode .details-grid,
+html.eternity-mode .guest-list,
+html.eternity-mode .countdown-wrap,
+html.eternity-mode .registration,
+html.eternity-mode .admin-panel {
+  border-color: rgba(91, 207, 235, .28);
+}
+html.eternity-mode .registration {
+  background: linear-gradient(115deg, #0c1b28, #09111b 58%, #10142b);
+}
+html.eternity-mode .finale {
+  background: radial-gradient(ellipse at 50% 65%, rgba(33, 151, 198, .18), transparent 48%);
+}
+html.eternity-mode .event-pass {
+  border-color: #78dff4;
+  background: radial-gradient(ellipse at 50% 0%, rgba(67, 190, 224, .18), transparent 48%), linear-gradient(145deg, #102a3a, #090f1b 72%);
+}
+html.eternity-mode .event-pass:before,
+html.eternity-mode .event-pass:after {
+  border-color: rgba(105, 222, 244, .2);
+}
+html.eternity-mode .map-frame {
+  border-color: rgba(91, 207, 235, .32);
+}
+html.eternity-mode .map-frame iframe {
+  filter: grayscale(1) invert(.9) sepia(.12) hue-rotate(155deg) saturate(.8) contrast(.9);
+}
+html.eternity-mode #gold-particle-layer { opacity: .9; }
+html.eternity-mode .hero:before {
+  animation: eternity-core-pulse 5.8s ease-in-out infinite alternate;
+}
+@keyframes eternity-core-pulse {
+  from { transform: translate3d(-4%, 2%, 0) scale(.9); opacity: .55; }
+  to { transform: translate3d(4%, -3%, 0) scale(1.12); opacity: .96; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.eternity-mode .hero:before { animation: none; }
+  html.eternity-mode * { transition-duration: .01ms !important; }
+}
