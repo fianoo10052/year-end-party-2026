@@ -318,3 +318,33 @@ html.eternity-mode #gold-particle-layer { opacity: .58; }
   html.eternity-mode .hero-frame::before { animation: none !important; }
   html.eternity-mode .hero-frame::before { display: none; }
 }
+
+
+/* ETERNITY FULL-PAGE AMBIENT — fixed light atmosphere follows the viewport while scrolling. */
+html.eternity-mode body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  opacity: .22;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(ellipse at 12% 24%, rgba(28, 151, 205, .18), transparent 38%),
+    radial-gradient(ellipse at 88% 58%, rgba(67, 91, 190, .14), transparent 42%),
+    radial-gradient(ellipse at 48% 96%, rgba(33, 153, 190, .12), transparent 40%);
+  transition: opacity 2s ease;
+}
+
+@media (max-width: 760px) {
+  html.eternity-mode body::before {
+    opacity: .19;
+    background:
+      radial-gradient(ellipse at 8% 28%, rgba(28, 151, 205, .17), transparent 43%),
+      radial-gradient(ellipse at 92% 72%, rgba(67, 91, 190, .13), transparent 46%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.eternity-mode body::before { transition: none; }
+}
