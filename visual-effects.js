@@ -120,8 +120,13 @@
           particle.x = Math.random() * width;
         }
         context.beginPath();
-        context.fillStyle = `rgba(246, 215, 157, ${particle.alpha})`;
-        context.shadowColor = "rgba(238, 194, 112, 0.38)";
+        const eternityMode = document.documentElement.classList.contains("eternity-mode");
+        context.fillStyle = eternityMode
+          ? `rgba(143, 231, 255, ${particle.alpha})`
+          : `rgba(246, 215, 157, ${particle.alpha})`;
+        context.shadowColor = eternityMode
+          ? "rgba(65, 199, 239, 0.58)"
+          : "rgba(238, 194, 112, 0.38)";
         context.shadowBlur = 6;
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
         context.fill();
@@ -194,7 +199,19 @@
     passObserver.observe(pass, { attributes: true, attributeFilter: ["hidden"] });
   }
 
+  function initEternityAudioTheme() {
+    const audio = document.getElementById("bg-music");
+    if (!audio) return;
+    const activate = () => document.documentElement.classList.add("eternity-mode");
+    const deactivate = () => document.documentElement.classList.remove("eternity-mode");
+    audio.addEventListener("play", activate);
+    audio.addEventListener("pause", deactivate);
+    audio.addEventListener("ended", deactivate);
+    if (!audio.paused) activate();
+  }
+
   function init() {
+    initEternityAudioTheme();
     initScrollReveal();
     initGoldParticles();
     initGentleParallax();
