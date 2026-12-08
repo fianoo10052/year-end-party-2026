@@ -65,7 +65,7 @@ html.fx-motion-ready .fx-reveal.fx-visible {
 }
 
 @media (max-width: 760px) {
-  #gold-particle-layer { opacity: 0.52; }
+  #gold-particle-layer { opacity: 0.62; }
   .hero {
     background-position: 72% calc(50% + var(--hero-parallax-offset, 0px));
   }
