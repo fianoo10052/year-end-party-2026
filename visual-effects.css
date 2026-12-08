@@ -31,7 +31,7 @@
   height: 100%;
   z-index: 5;
   pointer-events: none;
-  opacity: 0.48;
+  opacity: 0.72;
 }
 
 /* Reveal styles activate only after the enhancement script initializes. */
@@ -65,7 +65,7 @@ html.fx-motion-ready .fx-reveal.fx-visible {
 }
 
 @media (max-width: 760px) {
-  #gold-particle-layer { opacity: 0.34; }
+  #gold-particle-layer { opacity: 0.52; }
   .hero {
     background-position: 72% calc(50% + var(--hero-parallax-offset, 0px));
   }
