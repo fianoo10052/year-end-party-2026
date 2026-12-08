@@ -34,6 +34,39 @@
   opacity: 0.72;
 }
 
+
+/* Slow ambient gold glow in the hero background; decorative and non-interactive. */
+.hero:before {
+  transform: translate3d(-3%, 2%, 0) scale(.94);
+  opacity: .82;
+  animation: ambient-gold-drift 18s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+@keyframes ambient-gold-drift {
+  0% {
+    transform: translate3d(-4%, 2%, 0) scale(.92);
+    opacity: .68;
+  }
+  50% {
+    transform: translate3d(3%, -3%, 0) scale(1.04);
+    opacity: .9;
+  }
+  100% {
+    transform: translate3d(1%, 4%, 0) scale(.98);
+    opacity: .76;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero:before {
+    animation: none;
+    transform: none;
+    opacity: .82;
+    will-change: auto;
+  }
+}
+
 /* Reveal styles activate only after the enhancement script initializes. */
 html.fx-motion-ready .fx-reveal {
   opacity: 0;
