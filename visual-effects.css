@@ -259,3 +259,62 @@ html.eternity-mode .seat-image-wrapper img {
   box-shadow: 0 0 26px rgba(50, 190, 225, .12);
   transition: box-shadow 1.8s ease;
 }
+
+
+/* ETERNITY ATMOSPHERE POLISH — slow, restrained motion while audio is playing. */
+/* Existing core pulse remains the main breathing light; this adds a soft frame glint. */
+html.eternity-mode .hero-frame {
+  box-shadow: 0 0 34px rgba(55, 190, 225, .045);
+  animation: eternity-frame-breathe 8s ease-in-out infinite;
+}
+@keyframes eternity-frame-breathe {
+  0%, 100% { box-shadow: 0 0 22px rgba(55, 190, 225, .025); }
+  50% { box-shadow: 0 0 42px rgba(55, 190, 225, .09); }
+}
+
+/* One fine light sweep, passing slowly and infrequently across the hero frame. */
+html.eternity-mode .hero-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 0%,
+    transparent 43%,
+    rgba(139, 231, 250, .025) 47%,
+    rgba(171, 241, 255, .17) 50%,
+    rgba(139, 231, 250, .025) 53%,
+    transparent 57%,
+    transparent 100%
+  );
+  transform: translateX(-110%);
+  animation: eternity-light-sweep 16s ease-in-out 2s infinite;
+}
+@keyframes eternity-light-sweep {
+  0%, 66%, 100% { transform: translateX(-110%); }
+  82% { transform: translateX(110%); }
+}
+
+/* Keep the floating dust delicate instead of turning the page into a light show. */
+html.eternity-mode #gold-particle-layer { opacity: .58; }
+
+@media (max-width: 760px) {
+  html.eternity-mode .hero-frame { animation-duration: 9s; }
+  html.eternity-mode .hero-frame::before {
+    animation-duration: 19s;
+    background: linear-gradient(
+      112deg,
+      transparent 0%,
+      transparent 45%,
+      rgba(171, 241, 255, .12) 50%,
+      transparent 55%,
+      transparent 100%
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html.eternity-mode .hero-frame,
+  html.eternity-mode .hero-frame::before { animation: none !important; }
+  html.eternity-mode .hero-frame::before { display: none; }
+}
