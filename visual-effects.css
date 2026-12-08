@@ -229,3 +229,33 @@ html.eternity-mode .hero:before {
   html.eternity-mode .hero:before { animation: none; }
   html.eternity-mode * { transition-duration: .01ms !important; }
 }
+
+/* ETERNITY MODE — Seat Information typography follows the audio theme. */
+html.eternity-mode .seat-section {
+  background: linear-gradient(180deg, #080f18 0%, #0a101b 55%, #0b0d19 100%);
+  transition: background 1.8s ease;
+}
+html.eternity-mode .seat-section .seat-label {
+  color: #83e5f8;
+  font-family: "Michroma", sans-serif;
+  text-shadow: 0 0 12px rgba(65, 199, 239, .32);
+  transition: color 1.8s ease, text-shadow 1.8s ease;
+}
+html.eternity-mode .seat-section h2 {
+  color: #d5f7ff;
+  font-family: "Michroma", sans-serif;
+  letter-spacing: .14em;
+  text-shadow:
+    0 0 10px rgba(91, 207, 235, .3),
+    0 0 26px rgba(83, 105, 230, .2);
+  transition: color 1.8s ease, text-shadow 1.8s ease;
+}
+html.eternity-mode .seat-section .seat-description {
+  color: #a9c9d8;
+  font-family: "Sora", sans-serif;
+  transition: color 1.8s ease;
+}
+html.eternity-mode .seat-image-wrapper img {
+  box-shadow: 0 0 26px rgba(50, 190, 225, .12);
+  transition: box-shadow 1.8s ease;
+}
